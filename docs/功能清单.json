@@ -1,0 +1,1620 @@
+[
+  {
+    "category": "00-Micropython-Basics",
+    "category_desc": "MicroPython 基础（文件、JSON、线程、时间、内存）",
+    "file": "demo_crc16.py",
+    "summary": "CRC16 校验计算",
+    "tags": [],
+    "lines": 94,
+    "size": 3419
+  },
+  {
+    "category": "00-Micropython-Basics",
+    "category_desc": "MicroPython 基础（文件、JSON、线程、时间、内存）",
+    "file": "demo_files.py",
+    "summary": "文件读写（打开/写入/读取）",
+    "tags": [],
+    "lines": 8,
+    "size": 138
+  },
+  {
+    "category": "00-Micropython-Basics",
+    "category_desc": "MicroPython 基础（文件、JSON、线程、时间、内存）",
+    "file": "demo_fs_info.py",
+    "summary": "文件系统信息（容量/剩余空间）",
+    "tags": [],
+    "lines": 33,
+    "size": 755
+  },
+  {
+    "category": "00-Micropython-Basics",
+    "category_desc": "MicroPython 基础（文件、JSON、线程、时间、内存）",
+    "file": "demo_globals.py",
+    "summary": "全局变量与持久化",
+    "tags": [],
+    "lines": 22,
+    "size": 405
+  },
+  {
+    "category": "00-Micropython-Basics",
+    "category_desc": "MicroPython 基础（文件、JSON、线程、时间、内存）",
+    "file": "demo_json.py",
+    "summary": "JSON 编解码",
+    "tags": [],
+    "lines": 17,
+    "size": 259
+  },
+  {
+    "category": "00-Micropython-Basics",
+    "category_desc": "MicroPython 基础（文件、JSON、线程、时间、内存）",
+    "file": "demo_logging.py",
+    "summary": "日志模块使用",
+    "tags": [],
+    "lines": 141,
+    "size": 3282
+  },
+  {
+    "category": "00-Micropython-Basics",
+    "category_desc": "MicroPython 基础（文件、JSON、线程、时间、内存）",
+    "file": "demo_sha256.py",
+    "summary": "SHA256 哈希计算",
+    "tags": [],
+    "lines": 18,
+    "size": 475
+  },
+  {
+    "category": "00-Micropython-Basics",
+    "category_desc": "MicroPython 基础（文件、JSON、线程、时间、内存）",
+    "file": "demo_sys_info.py",
+    "summary": "系统信息（版本/平台/内存）",
+    "tags": [],
+    "lines": 11,
+    "size": 236
+  },
+  {
+    "category": "00-Micropython-Basics",
+    "category_desc": "MicroPython 基础（文件、JSON、线程、时间、内存）",
+    "file": "demo_thread.py",
+    "summary": "多线程",
+    "tags": [
+      "多线程"
+    ],
+    "lines": 14,
+    "size": 214
+  },
+  {
+    "category": "00-Micropython-Basics",
+    "category_desc": "MicroPython 基础（文件、JSON、线程、时间、内存）",
+    "file": "demo_time.py",
+    "summary": "时间与延时",
+    "tags": [],
+    "lines": 10,
+    "size": 165
+  },
+  {
+    "category": "00-Micropython-Basics",
+    "category_desc": "MicroPython 基础（文件、JSON、线程、时间、内存）",
+    "file": "demo_view_mem.py",
+    "summary": "查看内存占用",
+    "tags": [],
+    "lines": 5,
+    "size": 72
+  },
+  {
+    "category": "00-Micropython-Basics",
+    "category_desc": "MicroPython 基础（文件、JSON、线程、时间、内存）",
+    "file": "demo_yield.py",
+    "summary": "协程/生成器调度",
+    "tags": [],
+    "lines": 40,
+    "size": 957
+  },
+  {
+    "category": "00-Micropython-Basics",
+    "category_desc": "MicroPython 基础（文件、JSON、线程、时间、内存）",
+    "file": "demo_yield_task.py",
+    "summary": "协程/生成器调度",
+    "tags": [],
+    "lines": 63,
+    "size": 1307
+  },
+  {
+    "category": "01-Media",
+    "category_desc": "音视频（编码、播放、MP4 封装、音频编解码）",
+    "file": "acodec.py",
+    "summary": "g711 encode/decode example / Note: You will need an SD card to run this example. / You can collect raw data and encode it into g711 or decode it into raw data o",
+    "tags": [
+      "音频"
+    ],
+    "lines": 161,
+    "size": 5053
+  },
+  {
+    "category": "01-Media",
+    "category_desc": "音视频（编码、播放、MP4 封装、音频编解码）",
+    "file": "audio.py",
+    "summary": "audio input and output example / Note: You will need an SD card to run this example. / You can play wav files or capture audio to save as wav",
+    "tags": [
+      "音频"
+    ],
+    "lines": 140,
+    "size": 4200
+  },
+  {
+    "category": "01-Media",
+    "category_desc": "音视频（编码、播放、MP4 封装、音频编解码）",
+    "file": "mp4muxer.py",
+    "summary": "Save MP4 file example / Note: You will need an SD card to run this example. / You can capture audio and video and save them as MP4.The current version only supp",
+    "tags": [
+      "音视频编解码",
+      "音频"
+    ],
+    "lines": 46,
+    "size": 1314
+  },
+  {
+    "category": "01-Media",
+    "category_desc": "音视频（编码、播放、MP4 封装、音频编解码）",
+    "file": "video_encoder.py",
+    "summary": "Video encode example / Note: You will need an SD card to run this example. / You can capture videos and encode them into 264 files",
+    "tags": [
+      "摄像头",
+      "音视频编解码"
+    ],
+    "lines": 101,
+    "size": 2737
+  },
+  {
+    "category": "01-Media",
+    "category_desc": "音视频（编码、播放、MP4 封装、音频编解码）",
+    "file": "video_player.py",
+    "summary": "play mp4 file example / Note: You will need an SD card to run this example. / You can load local files to play. The current version only supports MP4 format, vi",
+    "tags": [
+      "音视频编解码",
+      "音频"
+    ],
+    "lines": 40,
+    "size": 1062
+  },
+  {
+    "category": "03-Cipher",
+    "category_desc": "加解密（AES / SHA256）",
+    "file": "cipher.py",
+    "summary": "init sha256 obj",
+    "tags": [],
+    "lines": 285,
+    "size": 11823
+  },
+  {
+    "category": "04-AI-Demo",
+    "category_desc": "AI 应用（人脸、手势、姿态、OCR、YOLO、语音）",
+    "file": "dynamic_gesture.py",
+    "summary": "动态手势（挥手/滑动）",
+    "tags": [
+      "AI推理",
+      "AI预处理",
+      "图像处理"
+    ],
+    "lines": 609,
+    "size": 30961
+  },
+  {
+    "category": "04-AI-Demo",
+    "category_desc": "AI 应用（人脸、手势、姿态、OCR、YOLO、语音）",
+    "file": "eye_gaze.py",
+    "summary": "视线方向估计",
+    "tags": [
+      "AI推理",
+      "AI后处理库",
+      "AI预处理"
+    ],
+    "lines": 230,
+    "size": 9708
+  },
+  {
+    "category": "04-AI-Demo",
+    "category_desc": "AI 应用（人脸、手势、姿态、OCR、YOLO、语音）",
+    "file": "face_detection.py",
+    "summary": "人脸检测（画框+计数）",
+    "tags": [
+      "AI推理",
+      "AI后处理库",
+      "AI预处理"
+    ],
+    "lines": 125,
+    "size": 5780
+  },
+  {
+    "category": "04-AI-Demo",
+    "category_desc": "AI 应用（人脸、手势、姿态、OCR、YOLO、语音）",
+    "file": "face_landmark.py",
+    "summary": "人脸关键点（五官定位）",
+    "tags": [
+      "AI推理",
+      "AI后处理库",
+      "AI预处理",
+      "图像处理"
+    ],
+    "lines": 313,
+    "size": 14072
+  },
+  {
+    "category": "04-AI-Demo",
+    "category_desc": "AI 应用（人脸、手势、姿态、OCR、YOLO、语音）",
+    "file": "face_mesh.py",
+    "summary": "人脸网格（3D 形变）",
+    "tags": [
+      "AI推理",
+      "AI后处理库",
+      "AI预处理",
+      "图像处理"
+    ],
+    "lines": 302,
+    "size": 15144
+  },
+  {
+    "category": "04-AI-Demo",
+    "category_desc": "AI 应用（人脸、手势、姿态、OCR、YOLO、语音）",
+    "file": "face_parse.py",
+    "summary": "人脸区域解析（头发/皮肤/嘴）",
+    "tags": [
+      "AI推理",
+      "AI后处理库",
+      "AI预处理",
+      "图像处理"
+    ],
+    "lines": 246,
+    "size": 10397
+  },
+  {
+    "category": "04-AI-Demo",
+    "category_desc": "AI 应用（人脸、手势、姿态、OCR、YOLO、语音）",
+    "file": "face_pose.py",
+    "summary": "头部姿态估计（俯仰/偏航）",
+    "tags": [
+      "AI推理",
+      "AI后处理库",
+      "AI预处理",
+      "图像处理"
+    ],
+    "lines": 316,
+    "size": 13448
+  },
+  {
+    "category": "04-AI-Demo",
+    "category_desc": "AI 应用（人脸、手势、姿态、OCR、YOLO、语音）",
+    "file": "face_recognition.py",
+    "summary": "人脸识别（比对身份）",
+    "tags": [
+      "AI推理",
+      "AI后处理库",
+      "AI预处理"
+    ],
+    "lines": 375,
+    "size": 16050
+  },
+  {
+    "category": "04-AI-Demo",
+    "category_desc": "AI 应用（人脸、手势、姿态、OCR、YOLO、语音）",
+    "file": "face_registration.py",
+    "summary": "人脸注册（录入底库）",
+    "tags": [
+      "AI推理",
+      "AI后处理库",
+      "AI预处理",
+      "图像处理"
+    ],
+    "lines": 312,
+    "size": 13432
+  },
+  {
+    "category": "04-AI-Demo",
+    "category_desc": "AI 应用（人脸、手势、姿态、OCR、YOLO、语音）",
+    "file": "falldown_detect.py",
+    "summary": "跌倒检测",
+    "tags": [
+      "AI推理",
+      "AI预处理"
+    ],
+    "lines": 131,
+    "size": 6810
+  },
+  {
+    "category": "04-AI-Demo",
+    "category_desc": "AI 应用（人脸、手势、姿态、OCR、YOLO、语音）",
+    "file": "finger_guessing.py",
+    "summary": "猜拳游戏（手势）",
+    "tags": [
+      "AI推理",
+      "AI预处理",
+      "图像处理"
+    ],
+    "lines": 392,
+    "size": 21023
+  },
+  {
+    "category": "04-AI-Demo",
+    "category_desc": "AI 应用（人脸、手势、姿态、OCR、YOLO、语音）",
+    "file": "hand_detection.py",
+    "summary": "手掌检测",
+    "tags": [
+      "AI推理",
+      "AI预处理"
+    ],
+    "lines": 147,
+    "size": 7170
+  },
+  {
+    "category": "04-AI-Demo",
+    "category_desc": "AI 应用（人脸、手势、姿态、OCR、YOLO、语音）",
+    "file": "hand_keypoint_class.py",
+    "summary": "手部关键点（21 点）",
+    "tags": [
+      "AI推理",
+      "AI预处理"
+    ],
+    "lines": 332,
+    "size": 16754
+  },
+  {
+    "category": "04-AI-Demo",
+    "category_desc": "AI 应用（人脸、手势、姿态、OCR、YOLO、语音）",
+    "file": "hand_keypoint_detection.py",
+    "summary": "手部关键点（21 点）",
+    "tags": [
+      "AI推理",
+      "AI预处理"
+    ],
+    "lines": 285,
+    "size": 13163
+  },
+  {
+    "category": "04-AI-Demo",
+    "category_desc": "AI 应用（人脸、手势、姿态、OCR、YOLO、语音）",
+    "file": "hand_recognition.py",
+    "summary": "手势分类识别",
+    "tags": [
+      "AI推理",
+      "AI预处理"
+    ],
+    "lines": 267,
+    "size": 11918
+  },
+  {
+    "category": "04-AI-Demo",
+    "category_desc": "AI 应用（人脸、手势、姿态、OCR、YOLO、语音）",
+    "file": "keyword_spotting.py",
+    "summary": "语音关键词唤醒",
+    "tags": [
+      "AI推理",
+      "AI后处理库",
+      "AI预处理",
+      "音频"
+    ],
+    "lines": 112,
+    "size": 4505
+  },
+  {
+    "category": "04-AI-Demo",
+    "category_desc": "AI 应用（人脸、手势、姿态、OCR、YOLO、语音）",
+    "file": "licence_det.py",
+    "summary": "车牌检测",
+    "tags": [
+      "AI推理",
+      "AI后处理库",
+      "AI预处理"
+    ],
+    "lines": 112,
+    "size": 4464
+  },
+  {
+    "category": "04-AI-Demo",
+    "category_desc": "AI 应用（人脸、手势、姿态、OCR、YOLO、语音）",
+    "file": "licence_det_rec.py",
+    "summary": "车牌检测",
+    "tags": [
+      "AI推理",
+      "AI后处理库",
+      "AI预处理"
+    ],
+    "lines": 188,
+    "size": 8804
+  },
+  {
+    "category": "04-AI-Demo",
+    "category_desc": "AI 应用（人脸、手势、姿态、OCR、YOLO、语音）",
+    "file": "nanotracker.py",
+    "summary": "单目标跟踪",
+    "tags": [
+      "AI推理",
+      "AI后处理库",
+      "AI预处理"
+    ],
+    "lines": 398,
+    "size": 20748
+  },
+  {
+    "category": "04-AI-Demo",
+    "category_desc": "AI 应用（人脸、手势、姿态、OCR、YOLO、语音）",
+    "file": "object_detect_yolov8n.py",
+    "summary": "YOLOv8n 通用目标检测",
+    "tags": [
+      "AI推理",
+      "AI后处理库",
+      "AI预处理"
+    ],
+    "lines": 197,
+    "size": 9061
+  },
+  {
+    "category": "04-AI-Demo",
+    "category_desc": "AI 应用（人脸、手势、姿态、OCR、YOLO、语音）",
+    "file": "ocr_det.py",
+    "summary": "OCR 文字检测",
+    "tags": [
+      "AI推理",
+      "AI预处理"
+    ],
+    "lines": 148,
+    "size": 5809
+  },
+  {
+    "category": "04-AI-Demo",
+    "category_desc": "AI 应用（人脸、手势、姿态、OCR、YOLO、语音）",
+    "file": "ocr_rec.py",
+    "summary": "OCR 文字识别",
+    "tags": [
+      "AI推理",
+      "AI预处理"
+    ],
+    "lines": 260,
+    "size": 11179
+  },
+  {
+    "category": "04-AI-Demo",
+    "category_desc": "AI 应用（人脸、手势、姿态、OCR、YOLO、语音）",
+    "file": "person_detection.py",
+    "summary": "人体检测",
+    "tags": [
+      "AI推理",
+      "AI预处理"
+    ],
+    "lines": 150,
+    "size": 6352
+  },
+  {
+    "category": "04-AI-Demo",
+    "category_desc": "AI 应用（人脸、手势、姿态、OCR、YOLO、语音）",
+    "file": "person_keypoint_detect.py",
+    "summary": "人体关键点（骨架）",
+    "tags": [
+      "AI推理",
+      "AI后处理库",
+      "AI预处理"
+    ],
+    "lines": 153,
+    "size": 7119
+  },
+  {
+    "category": "04-AI-Demo",
+    "category_desc": "AI 应用（人脸、手势、姿态、OCR、YOLO、语音）",
+    "file": "puzzle_game.py",
+    "summary": "拼图游戏",
+    "tags": [
+      "AI推理",
+      "AI预处理",
+      "图像处理"
+    ],
+    "lines": 349,
+    "size": 21637
+  },
+  {
+    "category": "04-AI-Demo",
+    "category_desc": "AI 应用（人脸、手势、姿态、OCR、YOLO、语音）",
+    "file": "segment_yolov8n.py",
+    "summary": "YOLOv8n 图像分割",
+    "tags": [
+      "AI推理",
+      "AI后处理库",
+      "AI预处理",
+      "图像处理"
+    ],
+    "lines": 150,
+    "size": 6998
+  },
+  {
+    "category": "04-AI-Demo",
+    "category_desc": "AI 应用（人脸、手势、姿态、OCR、YOLO、语音）",
+    "file": "self_learning.py",
+    "summary": "自学习分类",
+    "tags": [
+      "AI推理",
+      "AI预处理"
+    ],
+    "lines": 197,
+    "size": 8385
+  },
+  {
+    "category": "04-AI-Demo",
+    "category_desc": "AI 应用（人脸、手势、姿态、OCR、YOLO、语音）",
+    "file": "space_resize.py",
+    "summary": "空间变换与缩放",
+    "tags": [
+      "AI推理",
+      "AI预处理",
+      "图像处理"
+    ],
+    "lines": 296,
+    "size": 15932
+  },
+  {
+    "category": "04-AI-Demo",
+    "category_desc": "AI 应用（人脸、手势、姿态、OCR、YOLO、语音）",
+    "file": "tts_zh.py",
+    "summary": "中文语音合成",
+    "tags": [
+      "AI推理",
+      "AI后处理库",
+      "AI预处理",
+      "音频"
+    ],
+    "lines": 210,
+    "size": 8581
+  },
+  {
+    "category": "05-nncase-Runtime",
+    "category_desc": "KPU 底层推理（nncase runtime / AI2D）",
+    "file": "ai2d+kpu.py",
+    "summary": "AI2D 预处理 + KPU 推理",
+    "tags": [
+      "AI推理",
+      "AI预处理"
+    ],
+    "lines": 62,
+    "size": 1829
+  },
+  {
+    "category": "05-nncase-Runtime",
+    "category_desc": "KPU 底层推理（nncase runtime / AI2D）",
+    "file": "kpu.py",
+    "summary": "KPU 推理基础流程",
+    "tags": [
+      "AI推理",
+      "AI预处理"
+    ],
+    "lines": 42,
+    "size": 1158
+  },
+  {
+    "category": "07-April-Tags",
+    "category_desc": "AprilTag 识别与位姿",
+    "file": "find_apriltags.py",
+    "summary": "AprilTag 标签识别",
+    "tags": [
+      "摄像头",
+      "显示输出",
+      "HDMI",
+      "MIPI屏",
+      "条码识别",
+      "AprilTag",
+      "图像处理"
+    ],
+    "lines": 117,
+    "size": 3835
+  },
+  {
+    "category": "07-April-Tags",
+    "category_desc": "AprilTag 识别与位姿",
+    "file": "find_apriltags_3d_pose.py",
+    "summary": "AprilTag 3D 位姿解算",
+    "tags": [
+      "摄像头",
+      "显示输出",
+      "HDMI",
+      "MIPI屏",
+      "条码识别",
+      "AprilTag",
+      "图像处理"
+    ],
+    "lines": 116,
+    "size": 4253
+  },
+  {
+    "category": "08-Codes",
+    "category_desc": "一二维条码（二维码/条形码/DataMatrix）",
+    "file": "find_barcodes.py",
+    "summary": "条形码识别",
+    "tags": [
+      "摄像头",
+      "显示输出",
+      "HDMI",
+      "MIPI屏",
+      "条码识别",
+      "图像处理"
+    ],
+    "lines": 115,
+    "size": 3178
+  },
+  {
+    "category": "08-Codes",
+    "category_desc": "一二维条码（二维码/条形码/DataMatrix）",
+    "file": "find_datamatrices.py",
+    "summary": "DataMatrix 码识别",
+    "tags": [
+      "摄像头",
+      "显示输出",
+      "HDMI",
+      "MIPI屏"
+    ],
+    "lines": 81,
+    "size": 2200
+  },
+  {
+    "category": "08-Codes",
+    "category_desc": "一二维条码（二维码/条形码/DataMatrix）",
+    "file": "find_qrcodes.py",
+    "summary": "二维码识别",
+    "tags": [
+      "摄像头",
+      "显示输出",
+      "HDMI",
+      "MIPI屏",
+      "条码识别"
+    ],
+    "lines": 82,
+    "size": 2098
+  },
+  {
+    "category": "09-Color-Tracking",
+    "category_desc": "颜色追踪与循线",
+    "file": "automatic_grayscale_color_tracking.py",
+    "summary": "灰度自动颜色追踪",
+    "tags": [
+      "摄像头",
+      "显示输出",
+      "HDMI",
+      "MIPI屏",
+      "颜色识别",
+      "图像处理"
+    ],
+    "lines": 112,
+    "size": 3930
+  },
+  {
+    "category": "09-Color-Tracking",
+    "category_desc": "颜色追踪与循线",
+    "file": "automatic_rgb565_color_tracking.py",
+    "summary": "RGB565 自动颜色追踪",
+    "tags": [
+      "摄像头",
+      "显示输出",
+      "HDMI",
+      "MIPI屏",
+      "颜色识别",
+      "图像处理"
+    ],
+    "lines": 116,
+    "size": 4181
+  },
+  {
+    "category": "09-Color-Tracking",
+    "category_desc": "颜色追踪与循线",
+    "file": "black_grayscale_line_following.py",
+    "summary": "黑线循迹（灰度）",
+    "tags": [
+      "摄像头",
+      "显示输出",
+      "HDMI",
+      "MIPI屏",
+      "颜色识别"
+    ],
+    "lines": 138,
+    "size": 4937
+  },
+  {
+    "category": "09-Color-Tracking",
+    "category_desc": "颜色追踪与循线",
+    "file": "image_histogram_info.py",
+    "summary": "图像直方图统计",
+    "tags": [
+      "摄像头",
+      "显示输出",
+      "HDMI",
+      "MIPI屏",
+      "图像处理"
+    ],
+    "lines": 82,
+    "size": 2099
+  },
+  {
+    "category": "09-Color-Tracking",
+    "category_desc": "颜色追踪与循线",
+    "file": "image_statistics_info.py",
+    "summary": "图像统计信息",
+    "tags": [
+      "摄像头",
+      "显示输出",
+      "HDMI",
+      "MIPI屏",
+      "图像处理"
+    ],
+    "lines": 84,
+    "size": 2101
+  },
+  {
+    "category": "09-Color-Tracking",
+    "category_desc": "颜色追踪与循线",
+    "file": "multi_color_code_tracking.py",
+    "summary": "多颜色块追踪",
+    "tags": [
+      "摄像头",
+      "显示输出",
+      "HDMI",
+      "MIPI屏",
+      "颜色识别"
+    ],
+    "lines": 108,
+    "size": 3913
+  },
+  {
+    "category": "09-Color-Tracking",
+    "category_desc": "颜色追踪与循线",
+    "file": "single_color_code_tracking.py",
+    "summary": "单颜色块追踪",
+    "tags": [
+      "摄像头",
+      "显示输出",
+      "HDMI",
+      "MIPI屏",
+      "颜色识别"
+    ],
+    "lines": 102,
+    "size": 3633
+  },
+  {
+    "category": "10-Drawing",
+    "category_desc": "图像绘制（线、框、圆、文字、填充）",
+    "file": "arrow_drawing.py",
+    "summary": "绘制箭头",
+    "tags": [
+      "显示输出",
+      "HDMI",
+      "MIPI屏",
+      "图像处理"
+    ],
+    "lines": 80,
+    "size": 2359
+  },
+  {
+    "category": "10-Drawing",
+    "category_desc": "图像绘制（线、框、圆、文字、填充）",
+    "file": "circle_drawing.py",
+    "summary": "绘制圆",
+    "tags": [
+      "显示输出",
+      "HDMI",
+      "MIPI屏",
+      "图像处理"
+    ],
+    "lines": 79,
+    "size": 2279
+  },
+  {
+    "category": "10-Drawing",
+    "category_desc": "图像绘制（线、框、圆、文字、填充）",
+    "file": "cross_drawing.py",
+    "summary": "绘制十字",
+    "tags": [
+      "显示输出",
+      "HDMI",
+      "MIPI屏",
+      "图像处理"
+    ],
+    "lines": 80,
+    "size": 2169
+  },
+  {
+    "category": "10-Drawing",
+    "category_desc": "图像绘制（线、框、圆、文字、填充）",
+    "file": "ellipse_drawing.py",
+    "summary": "绘制椭圆",
+    "tags": [
+      "显示输出",
+      "HDMI",
+      "MIPI屏",
+      "图像处理"
+    ],
+    "lines": 82,
+    "size": 2465
+  },
+  {
+    "category": "10-Drawing",
+    "category_desc": "图像绘制（线、框、圆、文字、填充）",
+    "file": "flood_fill.py",
+    "summary": "漫水填充",
+    "tags": [
+      "摄像头",
+      "显示输出",
+      "HDMI",
+      "MIPI屏",
+      "图像处理"
+    ],
+    "lines": 79,
+    "size": 2042
+  },
+  {
+    "category": "10-Drawing",
+    "category_desc": "图像绘制（线、框、圆、文字、填充）",
+    "file": "image_drawing.py",
+    "summary": "图像绘制基础",
+    "tags": [
+      "摄像头",
+      "显示输出",
+      "HDMI",
+      "MIPI屏"
+    ],
+    "lines": 83,
+    "size": 2206
+  },
+  {
+    "category": "10-Drawing",
+    "category_desc": "图像绘制（线、框、圆、文字、填充）",
+    "file": "image_drawing_advanced.py",
+    "summary": "图像绘制（高级）",
+    "tags": [
+      "摄像头",
+      "显示输出",
+      "HDMI",
+      "MIPI屏"
+    ],
+    "lines": 160,
+    "size": 4141
+  },
+  {
+    "category": "10-Drawing",
+    "category_desc": "图像绘制（线、框、圆、文字、填充）",
+    "file": "image_drawing_alpha_blending_test.py",
+    "summary": "图像绘制（透明度混合）",
+    "tags": [
+      "摄像头",
+      "显示输出",
+      "HDMI",
+      "MIPI屏",
+      "图像处理"
+    ],
+    "lines": 128,
+    "size": 3767
+  },
+  {
+    "category": "10-Drawing",
+    "category_desc": "图像绘制（线、框、圆、文字、填充）",
+    "file": "keypoints_drawing.py",
+    "summary": "绘制关键点",
+    "tags": [
+      "显示输出",
+      "HDMI",
+      "MIPI屏",
+      "图像处理"
+    ],
+    "lines": 79,
+    "size": 2308
+  },
+  {
+    "category": "10-Drawing",
+    "category_desc": "图像绘制（线、框、圆、文字、填充）",
+    "file": "line_drawing.py",
+    "summary": "绘制直线",
+    "tags": [
+      "显示输出",
+      "HDMI",
+      "MIPI屏",
+      "图像处理"
+    ],
+    "lines": 80,
+    "size": 2345
+  },
+  {
+    "category": "10-Drawing",
+    "category_desc": "图像绘制（线、框、圆、文字、填充）",
+    "file": "rectangle_drawing.py",
+    "summary": "绘制矩形",
+    "tags": [
+      "显示输出",
+      "HDMI",
+      "MIPI屏",
+      "图像处理"
+    ],
+    "lines": 81,
+    "size": 2322
+  },
+  {
+    "category": "10-Drawing",
+    "category_desc": "图像绘制（线、框、圆、文字、填充）",
+    "file": "text_drawing.py",
+    "summary": "绘制文字",
+    "tags": [
+      "显示输出",
+      "HDMI",
+      "MIPI屏",
+      "图像处理"
+    ],
+    "lines": 81,
+    "size": 2337
+  },
+  {
+    "category": "11-Feature-Detection",
+    "category_desc": "特征检测（边缘、斑点、直线、矩形、HOG）",
+    "file": "edges.py",
+    "summary": "边缘检测",
+    "tags": [
+      "摄像头",
+      "显示输出",
+      "图像处理"
+    ],
+    "lines": 96,
+    "size": 2375
+  },
+  {
+    "category": "11-Feature-Detection",
+    "category_desc": "特征检测（边缘、斑点、直线、矩形、HOG）",
+    "file": "find_blobs.py",
+    "summary": "色块检测",
+    "tags": [
+      "摄像头",
+      "显示输出",
+      "颜色识别",
+      "图像处理"
+    ],
+    "lines": 100,
+    "size": 2592
+  },
+  {
+    "category": "11-Feature-Detection",
+    "category_desc": "特征检测（边缘、斑点、直线、矩形、HOG）",
+    "file": "find_lines.py",
+    "summary": "直线检测",
+    "tags": [
+      "摄像头",
+      "显示输出",
+      "网络",
+      "图像处理"
+    ],
+    "lines": 127,
+    "size": 4042
+  },
+  {
+    "category": "11-Feature-Detection",
+    "category_desc": "特征检测（边缘、斑点、直线、矩形、HOG）",
+    "file": "find_rects.py",
+    "summary": "矩形检测",
+    "tags": [
+      "摄像头",
+      "显示输出"
+    ],
+    "lines": 105,
+    "size": 3079
+  },
+  {
+    "category": "11-Feature-Detection",
+    "category_desc": "特征检测（边缘、斑点、直线、矩形、HOG）",
+    "file": "hog.py",
+    "summary": "HOG 特征",
+    "tags": [
+      "摄像头",
+      "显示输出"
+    ],
+    "lines": 96,
+    "size": 2334
+  },
+  {
+    "category": "11-Feature-Detection",
+    "category_desc": "特征检测（边缘、斑点、直线、矩形、HOG）",
+    "file": "lbp.py",
+    "summary": "LBP 特征",
+    "tags": [
+      "摄像头",
+      "显示输出",
+      "图像处理"
+    ],
+    "lines": 137,
+    "size": 3937
+  },
+  {
+    "category": "11-Feature-Detection",
+    "category_desc": "特征检测（边缘、斑点、直线、矩形、HOG）",
+    "file": "linear_regression_fast.py",
+    "summary": "线性回归拟合",
+    "tags": [
+      "摄像头",
+      "显示输出",
+      "颜色识别"
+    ],
+    "lines": 116,
+    "size": 3652
+  },
+  {
+    "category": "12-Image-Filters",
+    "category_desc": "图像滤波与增强（模糊、阈值、直方图、矫正）",
+    "file": "adaptive_histogram_equalization.py",
+    "summary": "自适应直方图均衡",
+    "tags": [
+      "摄像头",
+      "显示输出",
+      "图像处理"
+    ],
+    "lines": 105,
+    "size": 2914
+  },
+  {
+    "category": "12-Image-Filters",
+    "category_desc": "图像滤波与增强（模糊、阈值、直方图、矫正）",
+    "file": "blur_filter.py",
+    "summary": "模糊滤波",
+    "tags": [
+      "摄像头",
+      "显示输出",
+      "图像处理"
+    ],
+    "lines": 97,
+    "size": 2230
+  },
+  {
+    "category": "12-Image-Filters",
+    "category_desc": "图像滤波与增强（模糊、阈值、直方图、矫正）",
+    "file": "color_binary_filter.py",
+    "summary": "彩色二值化",
+    "tags": [
+      "摄像头",
+      "显示输出"
+    ],
+    "lines": 121,
+    "size": 3291
+  },
+  {
+    "category": "12-Image-Filters",
+    "category_desc": "图像滤波与增强（模糊、阈值、直方图、矫正）",
+    "file": "color_light_removal.py",
+    "summary": "去除光照影响（彩色）",
+    "tags": [
+      "摄像头",
+      "显示输出",
+      "图像处理"
+    ],
+    "lines": 101,
+    "size": 2494
+  },
+  {
+    "category": "12-Image-Filters",
+    "category_desc": "图像滤波与增强（模糊、阈值、直方图、矫正）",
+    "file": "edge_filter.py",
+    "summary": "边缘滤波",
+    "tags": [
+      "摄像头",
+      "显示输出",
+      "图像处理"
+    ],
+    "lines": 96,
+    "size": 2245
+  },
+  {
+    "category": "12-Image-Filters",
+    "category_desc": "图像滤波与增强（模糊、阈值、直方图、矫正）",
+    "file": "erode_and_dilate.py",
+    "summary": "腐蚀与膨胀",
+    "tags": [
+      "摄像头",
+      "显示输出"
+    ],
+    "lines": 119,
+    "size": 3206
+  },
+  {
+    "category": "12-Image-Filters",
+    "category_desc": "图像滤波与增强（模糊、阈值、直方图、矫正）",
+    "file": "gamma_correction.py",
+    "summary": "伽马校正",
+    "tags": [
+      "摄像头",
+      "显示输出"
+    ],
+    "lines": 93,
+    "size": 2461
+  },
+  {
+    "category": "12-Image-Filters",
+    "category_desc": "图像滤波与增强（模糊、阈值、直方图、矫正）",
+    "file": "grayscale_bilateral_filter.py",
+    "summary": "灰度双边滤波",
+    "tags": [
+      "摄像头",
+      "显示输出",
+      "图像处理"
+    ],
+    "lines": 107,
+    "size": 2937
+  },
+  {
+    "category": "12-Image-Filters",
+    "category_desc": "图像滤波与增强（模糊、阈值、直方图、矫正）",
+    "file": "grayscale_binary_filter.py",
+    "summary": "灰度二值化",
+    "tags": [
+      "摄像头",
+      "显示输出"
+    ],
+    "lines": 110,
+    "size": 2856
+  },
+  {
+    "category": "12-Image-Filters",
+    "category_desc": "图像滤波与增强（模糊、阈值、直方图、矫正）",
+    "file": "grayscale_light_removal.py",
+    "summary": "去除光照影响（灰度）",
+    "tags": [
+      "摄像头",
+      "显示输出",
+      "图像处理"
+    ],
+    "lines": 98,
+    "size": 2474
+  },
+  {
+    "category": "12-Image-Filters",
+    "category_desc": "图像滤波与增强（模糊、阈值、直方图、矫正）",
+    "file": "histogram_equalization.py",
+    "summary": "直方图均衡",
+    "tags": [
+      "摄像头",
+      "显示输出",
+      "图像处理"
+    ],
+    "lines": 93,
+    "size": 2200
+  },
+  {
+    "category": "12-Image-Filters",
+    "category_desc": "图像滤波与增强（模糊、阈值、直方图、矫正）",
+    "file": "kernel_filters.py",
+    "summary": "卷积核滤波",
+    "tags": [
+      "摄像头",
+      "显示输出",
+      "图像处理"
+    ],
+    "lines": 98,
+    "size": 2357
+  },
+  {
+    "category": "12-Image-Filters",
+    "category_desc": "图像滤波与增强（模糊、阈值、直方图、矫正）",
+    "file": "lens_correction.py",
+    "summary": "镜头畸变校正",
+    "tags": [
+      "摄像头",
+      "显示输出",
+      "图像处理"
+    ],
+    "lines": 95,
+    "size": 2427
+  },
+  {
+    "category": "12-Image-Filters",
+    "category_desc": "图像滤波与增强（模糊、阈值、直方图、矫正）",
+    "file": "linear_polar.py",
+    "summary": "线性极坐标变换",
+    "tags": [
+      "摄像头",
+      "显示输出"
+    ],
+    "lines": 96,
+    "size": 2378
+  },
+  {
+    "category": "12-Image-Filters",
+    "category_desc": "图像滤波与增强（模糊、阈值、直方图、矫正）",
+    "file": "log_polar.py",
+    "summary": "对数极坐标变换",
+    "tags": [
+      "摄像头",
+      "显示输出"
+    ],
+    "lines": 96,
+    "size": 2389
+  },
+  {
+    "category": "12-Image-Filters",
+    "category_desc": "图像滤波与增强（模糊、阈值、直方图、矫正）",
+    "file": "mean_adaptive_threshold_filter.py",
+    "summary": "均值自适应阈值",
+    "tags": [
+      "摄像头",
+      "显示输出"
+    ],
+    "lines": 96,
+    "size": 2614
+  },
+  {
+    "category": "12-Image-Filters",
+    "category_desc": "图像滤波与增强（模糊、阈值、直方图、矫正）",
+    "file": "mean_filter.py",
+    "summary": "均值滤波",
+    "tags": [
+      "摄像头",
+      "显示输出"
+    ],
+    "lines": 97,
+    "size": 2551
+  },
+  {
+    "category": "12-Image-Filters",
+    "category_desc": "图像滤波与增强（模糊、阈值、直方图、矫正）",
+    "file": "median_adaptive_threshold_filter.py",
+    "summary": "中值自适应阈值",
+    "tags": [
+      "摄像头",
+      "显示输出"
+    ],
+    "lines": 98,
+    "size": 2796
+  },
+  {
+    "category": "12-Image-Filters",
+    "category_desc": "图像滤波与增强（模糊、阈值、直方图、矫正）",
+    "file": "median_filter.py",
+    "summary": "中值滤波",
+    "tags": [
+      "摄像头",
+      "显示输出"
+    ],
+    "lines": 98,
+    "size": 2712
+  },
+  {
+    "category": "12-Image-Filters",
+    "category_desc": "图像滤波与增强（模糊、阈值、直方图、矫正）",
+    "file": "midpoint_adaptive_threshold_filter.py",
+    "summary": "中点自适应阈值",
+    "tags": [
+      "摄像头",
+      "显示输出"
+    ],
+    "lines": 99,
+    "size": 2910
+  },
+  {
+    "category": "12-Image-Filters",
+    "category_desc": "图像滤波与增强（模糊、阈值、直方图、矫正）",
+    "file": "midpoint_filter.py",
+    "summary": "中点滤波",
+    "tags": [
+      "摄像头",
+      "显示输出"
+    ],
+    "lines": 98,
+    "size": 2761
+  },
+  {
+    "category": "12-Image-Filters",
+    "category_desc": "图像滤波与增强（模糊、阈值、直方图、矫正）",
+    "file": "mode_adaptive_threshold_filter.py",
+    "summary": "众数自适应阈值",
+    "tags": [
+      "摄像头",
+      "显示输出"
+    ],
+    "lines": 96,
+    "size": 2635
+  },
+  {
+    "category": "12-Image-Filters",
+    "category_desc": "图像滤波与增强（模糊、阈值、直方图、矫正）",
+    "file": "mode_filter.py",
+    "summary": "众数滤波",
+    "tags": [
+      "摄像头",
+      "显示输出"
+    ],
+    "lines": 96,
+    "size": 2523
+  },
+  {
+    "category": "12-Image-Filters",
+    "category_desc": "图像滤波与增强（模糊、阈值、直方图、矫正）",
+    "file": "negative.py",
+    "summary": "图像反色",
+    "tags": [
+      "摄像头",
+      "显示输出",
+      "图像处理"
+    ],
+    "lines": 92,
+    "size": 2224
+  },
+  {
+    "category": "12-Image-Filters",
+    "category_desc": "图像滤波与增强（模糊、阈值、直方图、矫正）",
+    "file": "perspective_and_rotation_correction.py",
+    "summary": "透视+旋转校正",
+    "tags": [
+      "摄像头",
+      "显示输出"
+    ],
+    "lines": 142,
+    "size": 4351
+  },
+  {
+    "category": "12-Image-Filters",
+    "category_desc": "图像滤波与增强（模糊、阈值、直方图、矫正）",
+    "file": "perspective_correction.py",
+    "summary": "透视校正",
+    "tags": [
+      "摄像头",
+      "显示输出"
+    ],
+    "lines": 113,
+    "size": 2899
+  },
+  {
+    "category": "12-Image-Filters",
+    "category_desc": "图像滤波与增强（模糊、阈值、直方图、矫正）",
+    "file": "rotation_correction.py",
+    "summary": "旋转校正",
+    "tags": [
+      "摄像头",
+      "显示输出"
+    ],
+    "lines": 121,
+    "size": 3575
+  },
+  {
+    "category": "12-Image-Filters",
+    "category_desc": "图像滤波与增强（模糊、阈值、直方图、矫正）",
+    "file": "sharpen_filter.py",
+    "summary": "锐化滤波",
+    "tags": [
+      "摄像头",
+      "显示输出",
+      "图像处理"
+    ],
+    "lines": 92,
+    "size": 2246
+  },
+  {
+    "category": "12-Image-Filters",
+    "category_desc": "图像滤波与增强（模糊、阈值、直方图、矫正）",
+    "file": "unsharp_filter.py",
+    "summary": "USM 锐化",
+    "tags": [
+      "摄像头",
+      "显示输出",
+      "图像处理"
+    ],
+    "lines": 92,
+    "size": 2256
+  },
+  {
+    "category": "12-Image-Filters",
+    "category_desc": "图像滤波与增强（模糊、阈值、直方图、矫正）",
+    "file": "vflip_hmirror_transpose.py",
+    "summary": "翻转/镜像/转置",
+    "tags": [
+      "摄像头",
+      "显示输出",
+      "图像处理"
+    ],
+    "lines": 107,
+    "size": 2781
+  },
+  {
+    "category": "14-Socket",
+    "category_desc": "网络通信（TCP/UDP/HTTP/有线无线）",
+    "file": "http_client.py",
+    "summary": "HTTP 客户端（请求网页）",
+    "tags": [
+      "网络"
+    ],
+    "lines": 40,
+    "size": 855
+  },
+  {
+    "category": "14-Socket",
+    "category_desc": "网络通信（TCP/UDP/HTTP/有线无线）",
+    "file": "http_server.py",
+    "summary": "HTTP 服务器（提供网页）",
+    "tags": [
+      "网络",
+      "RTC"
+    ],
+    "lines": 82,
+    "size": 2448
+  },
+  {
+    "category": "14-Socket",
+    "category_desc": "网络通信（TCP/UDP/HTTP/有线无线）",
+    "file": "iperf3.py",
+    "summary": "网络测速（iperf3）",
+    "tags": [
+      "网络"
+    ],
+    "lines": 583,
+    "size": 17695
+  },
+  {
+    "category": "14-Socket",
+    "category_desc": "网络通信（TCP/UDP/HTTP/有线无线）",
+    "file": "network_lan.py",
+    "summary": "有线网络配置",
+    "tags": [
+      "网络"
+    ],
+    "lines": 39,
+    "size": 718
+  },
+  {
+    "category": "14-Socket",
+    "category_desc": "网络通信（TCP/UDP/HTTP/有线无线）",
+    "file": "network_wlan.py",
+    "summary": "WiFi 连接",
+    "tags": [
+      "网络"
+    ],
+    "lines": 47,
+    "size": 865
+  },
+  {
+    "category": "14-Socket",
+    "category_desc": "网络通信（TCP/UDP/HTTP/有线无线）",
+    "file": "tcp_client.py",
+    "summary": "TCP 客户端",
+    "tags": [
+      "网络"
+    ],
+    "lines": 42,
+    "size": 759
+  },
+  {
+    "category": "14-Socket",
+    "category_desc": "网络通信（TCP/UDP/HTTP/有线无线）",
+    "file": "tcp_server.py",
+    "summary": "TCP 服务器",
+    "tags": [
+      "网络"
+    ],
+    "lines": 69,
+    "size": 1462
+  },
+  {
+    "category": "14-Socket",
+    "category_desc": "网络通信（TCP/UDP/HTTP/有线无线）",
+    "file": "udp_clinet.py",
+    "summary": "UDP 客户端",
+    "tags": [
+      "网络"
+    ],
+    "lines": 39,
+    "size": 704
+  },
+  {
+    "category": "14-Socket",
+    "category_desc": "网络通信（TCP/UDP/HTTP/有线无线）",
+    "file": "udp_server.py",
+    "summary": "UDP 服务器",
+    "tags": [
+      "网络"
+    ],
+    "lines": 46,
+    "size": 906
+  },
+  {
+    "category": "15-LVGL",
+    "category_desc": "图形界面（LVGL）",
+    "file": "lvgl_demo.py",
+    "summary": "LVGL 界面基础",
+    "tags": [
+      "显示输出",
+      "HDMI",
+      "LVGL界面",
+      "图像处理"
+    ],
+    "lines": 116,
+    "size": 3325
+  },
+  {
+    "category": "15-LVGL",
+    "category_desc": "图形界面（LVGL）",
+    "file": "lvgl_touch_demo.py",
+    "summary": "LVGL 界面（带触摸）",
+    "tags": [
+      "显示输出",
+      "MIPI屏",
+      "LVGL界面",
+      "图像处理",
+      "触摸"
+    ],
+    "lines": 158,
+    "size": 4671
+  },
+  {
+    "category": "16-AI-Cube",
+    "category_desc": "AI Cube 完整应用（分类/检测/分割/OCR/自学习）",
+    "file": "ClassificationApp.py",
+    "summary": "AI Cube 图像分类应用",
+    "tags": [
+      "AI推理",
+      "AI预处理"
+    ],
+    "lines": 112,
+    "size": 3994
+  },
+  {
+    "category": "16-AI-Cube",
+    "category_desc": "AI Cube 完整应用（分类/检测/分割/OCR/自学习）",
+    "file": "DetectionApp.py",
+    "summary": "AI Cube 目标检测应用",
+    "tags": [
+      "AI推理",
+      "AI预处理"
+    ],
+    "lines": 171,
+    "size": 7731
+  },
+  {
+    "category": "16-AI-Cube",
+    "category_desc": "AI Cube 完整应用（分类/检测/分割/OCR/自学习）",
+    "file": "MultiLabelApp.py",
+    "summary": "AI Cube 多标签分类",
+    "tags": [
+      "AI推理",
+      "AI预处理"
+    ],
+    "lines": 112,
+    "size": 3996
+  },
+  {
+    "category": "16-AI-Cube",
+    "category_desc": "AI Cube 完整应用（分类/检测/分割/OCR/自学习）",
+    "file": "OCR_Det.py",
+    "summary": "OCR 文字检测",
+    "tags": [
+      "AI推理",
+      "AI预处理"
+    ],
+    "lines": 135,
+    "size": 5565
+  },
+  {
+    "category": "16-AI-Cube",
+    "category_desc": "AI Cube 完整应用（分类/检测/分割/OCR/自学习）",
+    "file": "SegmentationApp.py",
+    "summary": "AI Cube 图像分割应用",
+    "tags": [
+      "AI推理",
+      "AI预处理",
+      "图像处理"
+    ],
+    "lines": 101,
+    "size": 3760
+  },
+  {
+    "category": "16-AI-Cube",
+    "category_desc": "AI Cube 完整应用（分类/检测/分割/OCR/自学习）",
+    "file": "SelfLearningApp.py",
+    "summary": "AI Cube 自学习应用",
+    "tags": [
+      "AI推理",
+      "AI预处理",
+      "图像处理"
+    ],
+    "lines": 159,
+    "size": 5865
+  },
+  {
+    "category": "99-HelloWorld",
+    "category_desc": "入门",
+    "file": "helloworld.py",
+    "summary": "Hello World 入门",
+    "tags": [],
+    "lines": 2,
+    "size": 21
+  }
+]
