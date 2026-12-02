@@ -1,52 +1,55 @@
-# code1_pest_capture.py —— 【代码1】害虫诱捕采集（拍照存档 + 可选画面预览）
+# code1_pest_capture.py -- [CODE 1] Pest trap capture: periodic photo archive + optional preview
 #
-# ============================ 用法 ============================
-#   PREVIEW_MODE = "live"    → 实时视频，连续刷新（和 02 示例一样，推荐调试用）
-#   PREVIEW_MODE = "frozen"  → 每拍一张，把该帧定格推到 IDE（看"存进去的是哪张"）
-#   PREVIEW_MODE = "off"     → 不上传画面，可关掉 IDE 跑整夜
-#   三种模式都要求：非 off 时 IDE 必须保持连接，否则 show_image 会阻塞
+# ============================ PREVIEW MODES ============================
+#   PREVIEW_MODE = "live"    continuous video to CanMV IDE (recommended for tuning)
+#   PREVIEW_MODE = "frozen"  push each captured frame, then hold it
+#   PREVIEW_MODE = "off"     no preview; IDE can be closed for overnight runs
+#   NOTE: non-off modes require the IDE to stay connected, otherwise
+#         Display.show_image() blocks.
 #
-# ============================ 已验证 ============================
-#   ✅ 不启用 Display 也能取帧、存 jpg（640x480 约 10KB/张）
-#   ✅ 串口屏 cls/fill/line/circle 正常；xstr 需 10 参数且 xcenter/ycenter=0
-#   ✅ 序号命名 p_0001.jpg 递增，不覆盖
-#   ✅ 存 /data（13.5GB），避开 /sdcard 只剩 119MB 的坑
+# ============================ VERIFIED ON HARDWARE ============================
+#   - snapshot() works without Display init; img.save() writes jpg (~10KB each)
+#   - serial screen: cls / fill / line / circle OK
+#   - serial screen: xstr needs exactly 10 numeric args, xcenter/ycenter must be 0
+#   - sequential naming p_0001.jpg, no overwrite
+#   - saving to /data (13.5GB) instead of /sdcard (only 119MB free)
 #
-# ============================ 硬件 ============================
-#   K230 V3P0 + OV5647（CSI2 排线）
-#   TJC3224T022 串口屏（可选）：GPIO3(TX) / GPIO4(RX) / 115200
+# ============================ HARDWARE ============================
+#   K230 V3P0 + OV5647 camera (CSI2 ribbon)
+#   TJC3224T022 serial screen (optional): GPIO3(TX) / GPIO4(RX) / 115200
 #
-# ============================ 屏幕上显示 ============================
-#   白色圆环 + 红指针：每存一张转 27°
-#   左上角 N1/N2…：累计张数
-#   红方块：每存一张闪一下
+# ============================ SERIAL SCREEN ============================
+#   white ring + red needle (27 deg per saved photo)
+#   top-left counter N1, N2, ...
+#   red square blinks on every save
 
 import time, os, gc, math
 from media.sensor import *
 from media.media import *
 
-# ==================== 开关与参数 ====================
-PREVIEW_MODE = "live"     # "live" 实时视频 / "frozen" 拍照定格 / "off" 关闭
+# ==================== SWITCHES AND PARAMETERS ====================
+PREVIEW_MODE = "live"     # "live" / "frozen" / "off"
 
-INTERVAL_MS = 5000        # 定时拍照间隔
-DIFF_TH = 6               # 画面变化阈值（越小越敏感）
-MIN_GAP_MS = 3000         # 两次保存的最小间隔
-LIMIT_MS = 0              # 0 = 一直跑；调试可设 20000
+INTERVAL_MS = 5000        # periodic capture interval
+DIFF_TH = 6               # frame-change threshold (lower = more sensitive)
+MIN_GAP_MS = 3000         # minimum gap between two saves
+LIMIT_MS = 0              # 0 = run forever; for testing set e.g. 20000
 
-SAVE_DIR = "/data/pest"   # /sdcard 只剩 119MB，/data 有 13.5GB
+SAVE_DIR = "/data/pest"   # /sdcard has only 119MB free, /data has 13.5GB
 RES_W, RES_H = 640, 480
 ROI = (RES_W // 4, RES_H // 4, RES_W // 2, RES_H // 2)
 
-# ==================== 目录 ====================
+# ==================== SAVE DIRECTORY ====================
 try:
     os.mkdir(SAVE_DIR)
-    print("创建目录:", SAVE_DIR)
+    print("created dir:", SAVE_DIR)
 except OSError:
-    print("目录已存在:", SAVE_DIR)
+    print("dir exists:", SAVE_DIR)
 
-# ==================== 串口屏（可选，失败自动跳过）====================
+# ==================== SERIAL SCREEN (optional) ====================
 SEP = b"\xff\xff\xff"
 scr = None
+
 
 def screen_init():
     try:
@@ -58,8 +61,9 @@ def screen_init():
         u.write(b"dim=100" + SEP)
         return u
     except BaseException as e:
-        print("串口屏不可用（继续拍照）:", e)
+        print("screen unavailable, continue without it:", e)
         return None
+
 
 def cmds(u, *items):
     if u is None:
@@ -71,14 +75,18 @@ def cmds(u, *items):
     except BaseException:
         pass
 
+
 CX, CY, R = 160, 120, 90
 A0, A1 = 135, 405
+
 
 def _pt(v, r):
     a = math.radians(A0 + (A1 - A0) * (v % 101) / 100.0)
     return (int(CX + r * math.cos(a)), int(CY + r * math.sin(a)))
 
+
 _needle = [0]
+
 
 def screen_gauge(u, value):
     if u is None:
@@ -91,6 +99,7 @@ def screen_gauge(u, value):
          "circle %d,%d,4,63488" % (CX, CY))
     _needle[0] = value
 
+
 def screen_init_page(u):
     if u is None:
         return
@@ -99,18 +108,21 @@ def screen_init_page(u):
         a, b = _pt(i * 10, R - 12), _pt(i * 10, R)
         cmds(u, "line %d,%d,%d,%d,33808" % (a[0], a[1], b[0], b[1]))
 
+
 def screen_text(u, x, y, w, h, font, color, text):
-    """已验证：必须 10 个数字参数，xcenter/ycenter 必须为 0"""
+    # verified: exactly 10 numeric args, xcenter/ycenter must be 0
     if u is None:
         return
     cmds(u, 'xstr %d,%d,%d,%d,%d,%d,0,0,0,1,"%s"' % (x, y, w, h, font, color, text))
+
 
 def screen_blink(u, on=True):
     if u is None:
         return
     cmds(u, "fill 8,8,40,28,%d" % (63488 if on else 0))
 
-# ==================== 文件名（序号 + 冲突检测）====================
+
+# ==================== FILE NAMING: sequence + collision check ====================
 def scan_existing():
     n = 0
     try:
@@ -124,6 +136,7 @@ def scan_existing():
         pass
     return n
 
+
 def next_path(seq):
     while True:
         seq += 1
@@ -134,7 +147,8 @@ def next_path(seq):
         except OSError:
             return p, seq
 
-# ==================== 主流程 ====================
+
+# ==================== MAIN ====================
 sensor = None
 count = 0
 seq = scan_existing()
@@ -151,19 +165,19 @@ try:
     sensor.set_pixformat(Sensor.RGB565)
 
     if PREVIEW_MODE != "off":
-        # 只有开启预览时才初始化显示（VIRT 需要 IDE 消费画面，否则阻塞）
+        # VIRT needs the IDE to consume frames, otherwise it blocks
         from media.display import *
         Display.init(Display.VIRT, width=RES_W, height=RES_H, fps=60)
         preview_ok = True
-        print("预览已开启：请在 IDE 里打开预览窗口")
+        print("preview ON: open the frame buffer window in CanMV IDE")
     else:
-        print("预览已关闭：可关掉 IDE 跑整夜")
+        print("preview OFF: IDE can be closed for overnight run")
 
     MediaManager.init()
     sensor.run()
     time.sleep_ms(1000)
 
-    print("采集间隔 %d 秒，存储目录 %s" % (INTERVAL_MS // 1000, SAVE_DIR))
+    print("interval %d s, save dir %s" % (INTERVAL_MS // 1000, SAVE_DIR))
 
     last_shot = time.ticks_ms()
     last_save = 0
@@ -174,7 +188,7 @@ try:
     while True:
         os.exitpoint()
         if LIMIT_MS and time.ticks_diff(time.ticks_ms(), t_start) >= LIMIT_MS:
-            print("达到时限 %d ms，退出" % LIMIT_MS)
+            print("time limit reached, exit")
             break
 
         clock.tick()
@@ -196,15 +210,15 @@ try:
             path, seq = next_path(seq)
             name = path.split("/")[-1]
             try:
-                # 1) 先存干净原图（不带任何叠加，供后续分析/标注用）
+                # 1) save a clean original first (no overlay, for later labeling)
                 img.save(path)
                 count += 1
                 last_name = name
                 print("[%s] #%d  L=%.0f A=%.0f B=%.0f%s" % (
                     name, count, cur[0], cur[1], cur[2],
-                    "  <=变化" if moved else ""))
+                    "  <-moved" if moved else ""))
 
-                # 2) 定格模式下，把这一帧（带标注）推到 IDE
+                # 2) frozen mode: push this frame (with overlay) to the IDE
                 if preview_ok and PREVIEW_MODE == "frozen":
                     img.draw_rectangle(ROI, color=(0, 255, 0), thickness=2)
                     img.draw_string_advanced(8, 8, 28, "#%d  %s" % (count, name),
@@ -229,7 +243,7 @@ try:
 
         prev = cur
 
-        # 3) 实时模式：每一帧都推送（连续视频，和 02 示例一样）
+        # 3) live mode: push every frame (continuous video)
         if preview_ok and PREVIEW_MODE == "live":
             img.draw_rectangle(ROI, color=(0, 255, 0), thickness=2)
             img.draw_string_advanced(8, 8, 26,
@@ -241,7 +255,7 @@ try:
             Display.show_image(img)
 
 except KeyboardInterrupt:
-    print("user stop, 共保存 %d 张" % count)
+    print("user stop, saved %d photos" % count)
 except BaseException as e:
     print("Exception:", e)
 finally:
@@ -261,4 +275,4 @@ finally:
         MediaManager.deinit()
     except Exception:
         pass
-    print("结束，累计 %d 张 → %s" % (count, SAVE_DIR))
+    print("done, total %d photos -> %s" % (count, SAVE_DIR))
