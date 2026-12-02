@@ -28,7 +28,7 @@ INTERVAL_MS = 5000
 DIFF_TH = 6
 MIN_GAP_MS = 3000
 LIMIT_MS = 0              # 0 = 一直跑；调试时可设 15000 跑 15 秒自动结束
-SAVE_DIR = "/sdcard/pest"
+SAVE_DIR = "/data/pest"    # /sdcard 只剩 119MB，/data 有 13.5GB
 RES_W, RES_H = 640, 480
 ROI = (RES_W // 4, RES_H // 4, RES_W // 2, RES_H // 2)
 
@@ -187,7 +187,7 @@ try:
                 print("[%s] #%d  L=%.0f A=%.0f B=%.0f%s" % (
                     name, count, cur[0], cur[1], cur[2],
                     "  <=变化" if moved else ""))
-                screen_gauge(scr, count % 101)
+                screen_gauge(scr, (count * 10) % 101)   # 每张转 27°，肉眼可见
                 screen_text(scr, 8, 8, 200, 40, 4, 65535, "N%d" % count)
                 screen_blink(scr, True)
                 time.sleep_ms(80)
