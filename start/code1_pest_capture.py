@@ -1,7 +1,7 @@
 # code1_pest_capture.py —— 【代码1】害虫诱捕采集（拍照存档 + 可选画面预览）
 #
 # ============================ 用法 ============================
-#   PREVIEW = True   → 画面上传到 CanMV IDE 预览窗口（白天调试用，必须开着 IDE）
+#   PREVIEW = True   → 每拍一张，把该帧定格显示在 CanMV IDE 预览窗口（必须开着 IDE）
 #   PREVIEW = False  → 不上传画面，可关掉 IDE 跑整夜（省资源，防阻塞）
 #
 # ============================ 已验证 ============================
@@ -177,11 +177,6 @@ try:
         clock.tick()
         img = sensor.snapshot()
 
-        if preview_ok:
-            img.draw_rectangle(ROI, color=(0, 255, 0), thickness=2)
-            img.draw_string_advanced(8, 8, 24, "N=%d FPS=%.0f" % (count, clock.fps()),
-                                     color=(255, 0, 0))
-
         st = img.get_statistics(roi=ROI)
         cur = (st.l_mean(), st.a_mean(), st.b_mean())
 
@@ -198,11 +193,27 @@ try:
             path, seq = next_path(seq)
             name = path.split("/")[-1]
             try:
+                # 1) 先存干净原图（不带任何叠加，供后续分析/标注用）
                 img.save(path)
                 count += 1
                 print("[%s] #%d  L=%.0f A=%.0f B=%.0f%s" % (
                     name, count, cur[0], cur[1], cur[2],
                     "  <=变化" if moved else ""))
+
+                # 2) 再在这一帧上叠加信息，送到 CanMV IDE 定格显示
+                #    注意：必须存完再画，否则叠加会进照片
+                if preview_ok:
+                    img.draw_rectangle(ROI, color=(0, 255, 0), thickness=2)
+                    img.draw_string_advanced(8, 8, 28,
+                                             "#%d  %s" % (count, name),
+                                             color=(255, 255, 0))
+                    img.draw_string_advanced(8, 44, 22,
+                                             "L=%.0f A=%.0f B=%.0f%s" % (
+                                                 cur[0], cur[1], cur[2],
+                                                 " MOVED" if moved else ""),
+                                             color=(0, 255, 255))
+                    Display.show_image(img)      # 每拍一张刷新一次，之后定格
+
                 screen_gauge(scr, (count * 10) % 101)
                 screen_text(scr, 8, 8, 200, 40, 4, 65535, "N%d" % count)
                 screen_blink(scr, True)
@@ -215,9 +226,6 @@ try:
             gc.collect()
 
         prev = cur
-
-        if preview_ok:
-            Display.show_image(img)
 
 except KeyboardInterrupt:
     print("user stop, 共保存 %d 张" % count)
