@@ -1,8 +1,10 @@
 # code1_pest_capture.py —— 【代码1】害虫诱捕采集（拍照存档 + 可选画面预览）
 #
 # ============================ 用法 ============================
-#   PREVIEW = True   → 每拍一张，把该帧定格显示在 CanMV IDE 预览窗口（必须开着 IDE）
-#   PREVIEW = False  → 不上传画面，可关掉 IDE 跑整夜（省资源，防阻塞）
+#   PREVIEW_MODE = "live"    → 实时视频，连续刷新（和 02 示例一样，推荐调试用）
+#   PREVIEW_MODE = "frozen"  → 每拍一张，把该帧定格推到 IDE（看"存进去的是哪张"）
+#   PREVIEW_MODE = "off"     → 不上传画面，可关掉 IDE 跑整夜
+#   三种模式都要求：非 off 时 IDE 必须保持连接，否则 show_image 会阻塞
 #
 # ============================ 已验证 ============================
 #   ✅ 不启用 Display 也能取帧、存 jpg（640x480 约 10KB/张）
@@ -24,7 +26,7 @@ from media.sensor import *
 from media.media import *
 
 # ==================== 开关与参数 ====================
-PREVIEW = True            # ← 白天调试 True；挂整夜改 False
+PREVIEW_MODE = "live"     # "live" 实时视频 / "frozen" 拍照定格 / "off" 关闭
 
 INTERVAL_MS = 5000        # 定时拍照间隔
 DIFF_TH = 6               # 画面变化阈值（越小越敏感）
@@ -137,6 +139,7 @@ sensor = None
 count = 0
 seq = scan_existing()
 preview_ok = False
+last_name = ""
 
 try:
     scr = screen_init()
@@ -147,7 +150,7 @@ try:
     sensor.set_framesize(width=RES_W, height=RES_H)
     sensor.set_pixformat(Sensor.RGB565)
 
-    if PREVIEW:
+    if PREVIEW_MODE != "off":
         # 只有开启预览时才初始化显示（VIRT 需要 IDE 消费画面，否则阻塞）
         from media.display import *
         Display.init(Display.VIRT, width=RES_W, height=RES_H, fps=60)
@@ -196,23 +199,22 @@ try:
                 # 1) 先存干净原图（不带任何叠加，供后续分析/标注用）
                 img.save(path)
                 count += 1
+                last_name = name
                 print("[%s] #%d  L=%.0f A=%.0f B=%.0f%s" % (
                     name, count, cur[0], cur[1], cur[2],
                     "  <=变化" if moved else ""))
 
-                # 2) 再在这一帧上叠加信息，送到 CanMV IDE 定格显示
-                #    注意：必须存完再画，否则叠加会进照片
-                if preview_ok:
+                # 2) 定格模式下，把这一帧（带标注）推到 IDE
+                if preview_ok and PREVIEW_MODE == "frozen":
                     img.draw_rectangle(ROI, color=(0, 255, 0), thickness=2)
-                    img.draw_string_advanced(8, 8, 28,
-                                             "#%d  %s" % (count, name),
+                    img.draw_string_advanced(8, 8, 28, "#%d  %s" % (count, name),
                                              color=(255, 255, 0))
                     img.draw_string_advanced(8, 44, 22,
                                              "L=%.0f A=%.0f B=%.0f%s" % (
                                                  cur[0], cur[1], cur[2],
                                                  " MOVED" if moved else ""),
                                              color=(0, 255, 255))
-                    Display.show_image(img)      # 每拍一张刷新一次，之后定格
+                    Display.show_image(img)
 
                 screen_gauge(scr, (count * 10) % 101)
                 screen_text(scr, 8, 8, 200, 40, 4, 65535, "N%d" % count)
@@ -226,6 +228,17 @@ try:
             gc.collect()
 
         prev = cur
+
+        # 3) 实时模式：每一帧都推送（连续视频，和 02 示例一样）
+        if preview_ok and PREVIEW_MODE == "live":
+            img.draw_rectangle(ROI, color=(0, 255, 0), thickness=2)
+            img.draw_string_advanced(8, 8, 26,
+                                     "N=%d FPS=%.0f" % (count, clock.fps()),
+                                     color=(255, 0, 0))
+            if last_name:
+                img.draw_string_advanced(8, 40, 20, "last: " + last_name,
+                                         color=(255, 255, 0))
+            Display.show_image(img)
 
 except KeyboardInterrupt:
     print("user stop, 共保存 %d 张" % count)
